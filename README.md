@@ -4,6 +4,8 @@ English | [日本語](README.ja.md) | [中文](README.zh.md)
 
 A Chrome extension (Manifest V3) that extracts quiz answers from CambridgeOne and fills them in automatically.
 
+**Current version: 20.3** · [Release notes](CHANGELOG.md)
+
 > For educational and personal use only. Not affiliated with Cambridge University Press. Use at your own risk.
 
 ![Cambridge Fuck — animated preview](./assets/CambridgeFuck.gif)

@@ -4,6 +4,8 @@
 
 CambridgeOne のクイズの答えを抽出して自動入力する Chrome 拡張機能（Manifest V3）。
 
+**現在のバージョン: 20.3** · [変更履歴](CHANGELOG.ja.md)
+
 > 教育・個人利用を想定。Cambridge University Press とは無関係。自己責任で利用すること。
 
 ![Cambridge Fuck の動作プレビュー](./assets/CambridgeFuck.gif)
