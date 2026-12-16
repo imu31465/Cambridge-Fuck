@@ -6,7 +6,7 @@ A Chrome extension (Manifest V3) that extracts quiz answers from CambridgeOne an
 
 > For educational and personal use only. Not affiliated with Cambridge University Press. Use at your own risk.
 
-![GIF](./assets/CambridgeFuck.gif)
+![Cambridge Fuck — animated preview](./assets/CambridgeFuck.gif)
 
 ## Features
 
@@ -44,7 +44,7 @@ Speed slider: L1 (very stable) … L5 (very fast). Logs and extracted Q&A are un
 
 ## Bug report webhook
 
-The Bug Report button posts a debug report (logs, page HTML of every frame, screenshot) to a Discord webhook. The webhook URL ships encrypted (AES-GCM, key derived from the unlock password via PBKDF2). Enter the password in the popup's **Webhook** section and press **Unlock**; **Reset** removes it. The password is distributed separately by the maintainer.
+The Bug Report button posts a debug report (logs, page HTML of every frame, screenshot) to a Discord webhook. Enter a Discord Webhook URL in the popup's **Webhook URL** field and click **Save**. Click **Reset** to remove the saved URL.
 
 ## Structure
 

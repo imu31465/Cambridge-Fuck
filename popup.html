@@ -53,13 +53,21 @@
 
     <section class="settingRow">
       <div class="settingBox webhookBox">
-        <label for="webhookPassword" class="speedLabel">
-          <span id="webhookLabelText">Webhook</span>
-          <span id="webhookStatus" class="webhookStatus">Locked</span>
+        <label for="webhookInput" class="speedLabel">
+          <span id="webhookLabelText">Webhook URL</span>
+          <span id="webhookStatus" class="webhookStatus" aria-live="polite">Not configured</span>
         </label>
         <div class="webhookRow">
-          <input id="webhookPassword" type="password" autocomplete="off" />
-          <button id="webhookUnlockBtn" type="button">Unlock</button>
+          <input
+            id="webhookInput"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+          <button id="webhookSetBtn" type="button">Save</button>
+          <button id="webhookResetBtn" type="button" hidden>Reset</button>
         </div>
       </div>
     </section>

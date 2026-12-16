@@ -6,6 +6,8 @@
 
 > 仅供教育和个人使用。与 Cambridge University Press 无关。请自行承担使用风险。
 
+![Cambridge Fuck 动态演示](./assets/CambridgeFuck.gif)
+
 ## 功能
 
 - 自动填入答案：单选/多选（包括纯图片选项）、内联选择、下拉框、文本输入、拖拽填空、匹配题、分类排序
@@ -42,7 +44,7 @@
 
 ## 错误报告 Webhook
 
-错误报告按钮会把调试报告（日志、所有 frame 的页面 HTML、截图）发送到 Discord Webhook。Webhook URL 以加密形式内置（AES-GCM，密钥由解锁密码经 PBKDF2 派生）。在弹窗的 **Webhook** 区域输入密码并点击 **解锁**；**重置** 可清除。解锁密码由维护者单独分发。
+错误报告按钮会把调试报告（日志、所有 frame 的页面 HTML、截图）发送到 Discord Webhook。在弹窗的 **Webhook URL** 输入框中填写 Discord Webhook URL，然后点击 **保存**。点击 **重置** 可删除已保存的 URL。
 
 ## 结构
 
