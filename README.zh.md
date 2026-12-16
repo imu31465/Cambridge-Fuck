@@ -4,6 +4,8 @@
 
 自动提取 CambridgeOne 测验答案并填入的 Chrome 扩展（Manifest V3）。
 
+**当前版本：20.3** · [更新日志](CHANGELOG.zh.md)
+
 > 仅供教育和个人使用。与 Cambridge University Press 无关。请自行承担使用风险。
 
 ![Cambridge Fuck 动态演示](./assets/CambridgeFuck.gif)
