@@ -6,6 +6,8 @@ A Chrome extension (Manifest V3) that extracts quiz answers from CambridgeOne an
 
 > For educational and personal use only. Not affiliated with Cambridge University Press. Use at your own risk.
 
+![GIF](./assets/CambridgeFuck.gif)
+
 ## Features
 
 - Auto-fills answers: single/multiple choice (including image-only choices), inline choice, dropdowns, text entry, gap match, match interaction, category sorting
