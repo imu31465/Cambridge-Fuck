@@ -6,6 +6,8 @@ CambridgeOne のクイズの答えを抽出して自動入力する Chrome 拡�
 
 > 教育・個人利用を想定。Cambridge University Press とは無関係。自己責任で利用すること。
 
+![Cambridge Fuck の動作プレビュー](./assets/CambridgeFuck.gif)
+
 ## 機能
 
 - 答えの自動入力: 単一/複数選択（画像のみの選択肢を含む）、インライン選択、ドロップダウン、テキスト入力、穴埋め、マッチング、カテゴリ仕分け
@@ -42,7 +44,7 @@ CambridgeOne のアクティビティを開くと自動でスキャンが始ま�
 
 ## バグ報告 Webhook
 
-バグ報告ボタンはデバッグレポート（ログ、全フレームの HTML、スクリーンショット）を Discord Webhook に送信する。Webhook URL は暗号化して同梱（AES-GCM、復号鍵はロック解除パスワードから PBKDF2 で導出）。ポップアップの **Webhook** セクションにパスワードを入力して **ロック解除**。**リセット** で削除。パスワードは配布者が別途配布する。
+バグ報告ボタンはデバッグレポート（ログ、全フレームの HTML、スクリーンショット）を Discord Webhook に送信する。ポップアップの **Webhook URL** 欄に Discord Webhook URL を入力して **保存** を押す。設定済みの URL は **リセット** で削除できる。
 
 ## 構成
 
