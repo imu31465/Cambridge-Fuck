@@ -25,8 +25,9 @@ const ui = {
   activityHeader: document.getElementById("activityHeader"),
   webhookLabelText: document.getElementById("webhookLabelText"),
   webhookStatus: document.getElementById("webhookStatus"),
-  webhookPassword: document.getElementById("webhookPassword"),
-  webhookUnlockBtn: document.getElementById("webhookUnlockBtn"),
+  webhookInput: document.getElementById("webhookInput"),
+  webhookSetBtn: document.getElementById("webhookSetBtn"),
+  webhookResetBtn: document.getElementById("webhookResetBtn"),
   activitySection: document.getElementById("activitySection"),
   activityToggleBtn: document.getElementById("activityToggleBtn"),
 };
@@ -42,8 +43,9 @@ let lastLogsKey = "";
 let lastStatus = null;
 let lastErrorText = null;
 let lastQaKey = "";
-let webhookUnlocked = false;
+let webhookConfigured = false;
 let webhookMessage = "";
+let webhookMessageIsError = false;
 let activityCollapsed = true;
 function applyActivityCollapsed() {
   if (!ui.activitySection || !ui.activityToggleBtn) return;
@@ -104,62 +106,81 @@ async function decryptWebhookUrl(password) {
   return new TextDecoder().decode(plain);
 }
 function renderWebhookSection() {
-  if (!ui.webhookUnlockBtn) return;
-  const unlocked = webhookUnlocked === true;
+  if (!ui.webhookSetBtn) return;
   ui.webhookLabelText.textContent = t("labels.webhook");
-  ui.webhookUnlockBtn.textContent = unlocked
-    ? t("btn.webhookReset")
-    : t("btn.unlock");
-  ui.webhookStatus.textContent = webhookMessage || (unlocked
-    ? t("webhook.unlocked")
-    : t("webhook.locked"));
-  ui.webhookStatus.classList.toggle("is-unlocked", unlocked && !webhookMessage);
-  ui.webhookStatus.classList.toggle("is-error", webhookMessage !== "");
-  ui.webhookPassword.style.display = unlocked ? "none" : "";
-  ui.webhookPassword.placeholder = t("webhook.passwordPlaceholder");
+  ui.webhookInput.placeholder = t("webhook.urlPlaceholder");
+  ui.webhookSetBtn.textContent = t("btn.webhookSet");
+  ui.webhookResetBtn.textContent = t("btn.webhookReset");
+  ui.webhookResetBtn.hidden = !webhookConfigured;
+  ui.webhookStatus.textContent = webhookMessage || (
+    webhookConfigured
+      ? t("webhook.configured")
+      : t("webhook.notConfigured")
+  );
+  ui.webhookStatus.classList.toggle(
+    "is-unlocked",
+    !webhookMessageIsError && (webhookConfigured || webhookMessage !== ""),
+  );
+  ui.webhookStatus.classList.toggle("is-error", webhookMessageIsError);
 }
 async function refreshWebhookState() {
   try {
     const result = await chrome.storage.local.get(["webhookUrl"]);
     const url = String((result && result.webhookUrl) || "").trim();
-    webhookUnlocked = !!(url && DISCORD_WEBHOOK_PATTERN.test(url));
+    webhookConfigured = !!(url && DISCORD_WEBHOOK_PATTERN.test(url));
   } catch (_err) {
-    webhookUnlocked = false;
+    webhookConfigured = false;
   }
   webhookMessage = "";
+  webhookMessageIsError = false;
   renderWebhookSection();
 }
-async function handleWebhookUnlock() {
-  if (webhookUnlocked) {
-    try {
-      await chrome.storage.local.remove("webhookUrl");
-    } catch (_err) { }
-    webhookUnlocked = false;
-    webhookMessage = t("webhook.resetOk");
+async function handleWebhookSet() {
+  const value = String(ui.webhookInput.value || "").trim();
+  if (!value) {
+    ui.webhookInput.focus();
+    webhookMessage = t("webhook.valueRequired");
+    webhookMessageIsError = true;
     renderWebhookSection();
     return;
   }
-  const password = ui.webhookPassword.value || "";
-  if (!password) {
-    ui.webhookPassword.focus();
-    return;
-  }
-  ui.webhookUnlockBtn.disabled = true;
-  ui.webhookUnlockBtn.textContent = t("webhook.unlocking");
+
+  ui.webhookSetBtn.disabled = true;
+  ui.webhookSetBtn.textContent = t("webhook.saving");
   try {
-    const url = await decryptWebhookUrl(password);
+    // A normal Discord URL is stored directly. A non-URL value is tried as
+    // the legacy unlock key, keeping that path out of the visible UI.
+    const url = DISCORD_WEBHOOK_PATTERN.test(value)
+      ? value
+      : await decryptWebhookUrl(value);
     if (!DISCORD_WEBHOOK_PATTERN.test(url)) {
-      throw new Error("invalid webhook shape");
+      throw new Error("invalid webhook URL");
     }
     await chrome.storage.local.set({ webhookUrl: url });
-    webhookUnlocked = true;
-    ui.webhookPassword.value = "";
-    webhookMessage = t("webhook.unlockOk");
+    webhookConfigured = true;
+    ui.webhookInput.value = "";
+    webhookMessage = t("webhook.saved");
+    webhookMessageIsError = false;
   } catch (_err) {
-    webhookUnlocked = false;
-    webhookMessage = t("webhook.unlockFailed");
+    webhookMessage = t("webhook.invalid");
+    webhookMessageIsError = true;
   } finally {
-    ui.webhookUnlockBtn.disabled = false;
+    ui.webhookSetBtn.disabled = false;
+    renderWebhookSection();
+  }
+}
+async function handleWebhookReset() {
+  ui.webhookResetBtn.disabled = true;
+  try {
+    await chrome.storage.local.remove("webhookUrl");
+    webhookConfigured = false;
+    webhookMessage = t("webhook.resetOk");
+    webhookMessageIsError = false;
+  } catch (_err) {
+    webhookMessage = t("webhook.resetFailed");
+    webhookMessageIsError = true;
+  } finally {
+    ui.webhookResetBtn.disabled = false;
     renderWebhookSection();
   }
 }
@@ -535,10 +556,11 @@ async function initPopup() {
   });
   refreshWebhookState();
   restoreActivityCollapsed();
-  ui.webhookUnlockBtn.addEventListener("click", () => handleWebhookUnlock());
-  ui.webhookPassword.addEventListener("keydown", (event) => {
+  ui.webhookSetBtn.addEventListener("click", () => handleWebhookSet());
+  ui.webhookResetBtn.addEventListener("click", () => handleWebhookReset());
+  ui.webhookInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
-      handleWebhookUnlock();
+      handleWebhookSet();
     }
   });
   ui.activityToggleBtn.addEventListener("click", () => handleActivityToggle());
